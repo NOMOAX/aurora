@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace Aurora.Interpolations
 {
@@ -74,13 +73,11 @@ namespace Aurora.Interpolations
             return InternalTransform(weight, interpolation);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double InternalLinearInterpolate(double begin, double end, double weight)
         {
             return begin * (1 - weight) + end * weight;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double InternalInverseLinearInterpolate(
             double begin,
             double end,
@@ -94,7 +91,6 @@ namespace Aurora.Interpolations
             return (value - begin) / (end - begin);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double InternalTransform(double weight, Interpolation interpolation)
         {
             return interpolation switch
@@ -134,61 +130,51 @@ namespace Aurora.Interpolations
             };
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToLinear(double amount)
         {
             return amount;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInSine(double amount)
         {
             return 1 - TransformToOutSine(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutSine(double amount)
         {
             return Math.Sin(amount * (Math.PI / 2));
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutSine(double amount)
         {
             return amount < 0.5 ? TransformToInSine(amount * 2) * 0.5 : TransformToOutSine(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInQuad(double amount)
         {
             return amount * amount;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutQuad(double amount)
         {
             return 1 - TransformToInQuad(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutQuad(double amount)
         {
             return amount < 0.5 ? TransformToInQuad(amount * 2) * 0.5 : TransformToOutQuad(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInCubic(double amount)
         {
             return amount * amount * amount;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutCubic(double amount)
         {
             return 1 - TransformToInCubic(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutCubic(double amount)
         {
             return amount < 0.5
@@ -196,19 +182,16 @@ namespace Aurora.Interpolations
                        : TransformToOutCubic(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInQuart(double amount)
         {
             return amount * amount * amount * amount;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutQuart(double amount)
         {
             return 1 - TransformToInQuart(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutQuart(double amount)
         {
             return amount < 0.5
@@ -216,19 +199,16 @@ namespace Aurora.Interpolations
                        : TransformToOutQuart(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInQuint(double amount)
         {
             return amount * amount * amount * amount * amount;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutQuint(double amount)
         {
             return 1 - TransformToInQuint(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutQuint(double amount)
         {
             return amount < 0.5
@@ -236,43 +216,36 @@ namespace Aurora.Interpolations
                        : TransformToOutQuint(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInExpo(double amount)
         {
             return amount == 0 ? 0 : Math.Pow(2, amount * 10 - 10);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutExpo(double amount)
         {
             return 1 - TransformToInExpo(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutExpo(double amount)
         {
             return amount < 0.5 ? TransformToInExpo(amount * 2) * 0.5 : TransformToOutExpo(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInCirc(double amount)
         {
             return 1 - Math.Sqrt(1 - amount * amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutCirc(double amount)
         {
             return 1 - TransformToInCirc(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutCirc(double amount)
         {
             return amount < 0.5 ? TransformToInCirc(amount * 2) * 0.5 : TransformToOutCirc(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInBack(double amount)
         {
             const double c1 = 1.7015802317654063;
@@ -281,19 +254,16 @@ namespace Aurora.Interpolations
             return (c3 * amount - c1) * amount * amount;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutBack(double amount)
         {
             return 1 - TransformToInBack(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutBack(double amount)
         {
             return amount < 0.5 ? TransformToInBack(amount * 2) * 0.5 : TransformToOutBack(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInElastic(double amount)
         {
             const double c4 = Math.PI * 2 / 3;
@@ -306,13 +276,11 @@ namespace Aurora.Interpolations
             };
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutElastic(double amount)
         {
             return 1 - TransformToInElastic(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutElastic(double amount)
         {
             return amount < 0.5
@@ -320,13 +288,11 @@ namespace Aurora.Interpolations
                        : TransformToOutElastic(amount * 2 - 1) * 0.5 + 0.5;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInBounce(double amount)
         {
             return 1 - TransformToOutBounce(1 - amount);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToOutBounce(double amount)
         {
             const double n1 = 7.5625;
@@ -341,7 +307,6 @@ namespace Aurora.Interpolations
             };
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double TransformToInOutBounce(double amount)
         {
             return amount < 0.5

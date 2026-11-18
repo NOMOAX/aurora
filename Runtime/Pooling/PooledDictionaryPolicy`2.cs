@@ -41,7 +41,7 @@ namespace Aurora.Pooling
             {
                 return false;
             }
-            if (obj.Comparer != EqualityComparer<TKey>.Default)
+            if (!ReferenceEquals(obj.Comparer, EqualityComparer<TKey>.Default))
             {
                 return false;
             }

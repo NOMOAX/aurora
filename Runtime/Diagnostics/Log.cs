@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 namespace Aurora.Diagnostics
 {
@@ -21,9 +20,7 @@ namespace Aurora.Diagnostics
         /// <remarks>Logs lower than this value are not executed. The default is <see cref="LogLevel.V"/>.</remarks>
         public static LogLevel Level
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => _level;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 if (!EnumUtility<LogLevel>.IsDefined(value))
@@ -46,9 +43,7 @@ namespace Aurora.Diagnostics
         /// </summary>
         public static LogDateTimeOffsetFormat DateTimeOffsetFormat
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => _dateTimeOffsetFormat;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 if (!EnumUtility<LogDateTimeOffsetFormat>.IsDefined(value))

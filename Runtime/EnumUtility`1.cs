@@ -1,6 +1,5 @@
 using System;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 
 namespace Aurora
 {
@@ -49,7 +48,6 @@ namespace Aurora
         /// </summary>
         /// <param name="value">The enumeration member.</param>
         /// <returns><see langword="true"/> if <paramref name="value"/> is defined in the <typeparamref name="TEnum"/> enumeration type; otherwise, <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsDefined(TEnum value)
         {
             return Array.IndexOf(Values, value) >= 0;

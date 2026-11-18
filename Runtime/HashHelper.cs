@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace Aurora
 {
@@ -14,7 +13,6 @@ namespace Aurora
         /// <param name="h1">The first hash code involved in the combination.</param>
         /// <param name="h2">The second hash code involved in the combination.</param>
         /// <returns>The combined result of two hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2)
         {
             return (h1 << 5 | BitUtility.UnsignedRightShift(h1, 27)) + h1 ^ h2;
@@ -27,7 +25,6 @@ namespace Aurora
         /// <param name="h2">The second hash code involved in the combination.</param>
         /// <param name="h3">The third hash code involved in the combination.</param>
         /// <returns>The combined result of three hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2), h3);
@@ -41,7 +38,6 @@ namespace Aurora
         /// <param name="h3">The third hash code involved in the combination.</param>
         /// <param name="h4">The fourth hash code involved in the combination.</param>
         /// <returns>The combined result of four hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3, int h4)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2, h3), h4);
@@ -56,7 +52,6 @@ namespace Aurora
         /// <param name="h4">The fourth hash code involved in the combination.</param>
         /// <param name="h5">The fifth hash code involved in the combination.</param>
         /// <returns>The combined result of five hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3, int h4, int h5)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2, h3, h4), h5);
@@ -72,7 +67,6 @@ namespace Aurora
         /// <param name="h5">The fifth hash code involved in the combination.</param>
         /// <param name="h6">The sixth hash code involved in the combination.</param>
         /// <returns>The combined result of six hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3, int h4, int h5, int h6)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2, h3, h4, h5), h6);
@@ -89,7 +83,6 @@ namespace Aurora
         /// <param name="h6">The sixth hash code involved in the combination.</param>
         /// <param name="h7">The seventh hash code involved in the combination.</param>
         /// <returns>The combined result of seven hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3, int h4, int h5, int h6, int h7)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2, h3, h4, h5, h6), h7);
@@ -107,7 +100,6 @@ namespace Aurora
         /// <param name="h7">The seventh hash code involved in the combination.</param>
         /// <param name="h8">The eighth hash code involved in the combination.</param>
         /// <returns>The combined result of eight hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3, int h4, int h5, int h6, int h7, int h8)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2, h3, h4, h5, h6, h7), h8);
@@ -126,7 +118,6 @@ namespace Aurora
         /// <param name="h8">The eighth hash code involved in the combination.</param>
         /// <param name="h9">The ninth hash code involved in the combination.</param>
         /// <returns>The combined result of nine hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(int h1, int h2, int h3, int h4, int h5, int h6, int h7, int h8, int h9)
         {
             return CombineHashCodes(CombineHashCodes(h1, h2, h3, h4, h5, h6, h7, h8), h9);
@@ -146,7 +137,6 @@ namespace Aurora
         /// <param name="h9">The ninth hash code involved in the combination.</param>
         /// <param name="h10">The tenth hash code involved in the combination.</param>
         /// <returns>The combined result of ten hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,
@@ -177,7 +167,6 @@ namespace Aurora
         /// <param name="h10">The tenth hash code involved in the combination.</param>
         /// <param name="h11">The eleventh hash code involved in the combination.</param>
         /// <returns>The combined result of eleven hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,
@@ -210,7 +199,6 @@ namespace Aurora
         /// <param name="h11">The eleventh hash code involved in the combination.</param>
         /// <param name="h12">The twelfth hash code involved in the combination.</param>
         /// <returns>The combined result of twelve hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,
@@ -245,7 +233,6 @@ namespace Aurora
         /// <param name="h12">The twelfth hash code involved in the combination.</param>
         /// <param name="h13">The thirteenth hash code involved in the combination.</param>
         /// <returns>The combined result of thirteen hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,
@@ -282,7 +269,6 @@ namespace Aurora
         /// <param name="h13">The thirteenth hash code involved in the combination.</param>
         /// <param name="h14">The fourteenth hash code involved in the combination.</param>
         /// <returns>The combined result of fourteen hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,
@@ -321,7 +307,6 @@ namespace Aurora
         /// <param name="h14">The fourteenth hash code involved in the combination.</param>
         /// <param name="h15">The fifteenth hash code involved in the combination.</param>
         /// <returns>The combined result of fifteen hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,
@@ -362,7 +347,6 @@ namespace Aurora
         /// <param name="h15">The fifteenth hash code involved in the combination.</param>
         /// <param name="h16">The sixteenth hash code involved in the combination.</param>
         /// <returns>The combined result of sixteen hash codes.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int CombineHashCodes(
             int h1,
             int h2,

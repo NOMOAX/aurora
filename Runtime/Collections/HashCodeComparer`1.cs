@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace Aurora.Collections
 {
@@ -24,10 +23,9 @@ namespace Aurora.Collections
             return Comparer<int>.Default.Compare(GetHashCode(x), GetHashCode(y));
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static int GetHashCode(T obj)
         {
-            return obj != null ? obj.GetHashCode() : 0;
+            return obj?.GetHashCode() ?? 0;
         }
     }
 }

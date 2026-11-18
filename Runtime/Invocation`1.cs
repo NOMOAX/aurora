@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace Aurora
 {
     /// <summary>
@@ -19,7 +17,6 @@ namespace Aurora
         /// </summary>
         /// <param name="result">The value returned when the <see cref="Invoke"/> method of the <see cref="Invocation{TResult}"/> instance is executed.</param>
         /// <returns>An <see cref="Invocation{TResult}"/> instance whose <see cref="Invoke"/> method directly returns the specified value.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Invocation<TResult> FromResult(TResult result)
         {
             return new InvocationResult<TResult>(result);

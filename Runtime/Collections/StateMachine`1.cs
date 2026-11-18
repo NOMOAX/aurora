@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 namespace Aurora.Collections
@@ -104,7 +103,6 @@ namespace Aurora.Collections
         /// <summary>
         /// Initializes a new instance of the <see cref="StateMachine{T}"/> class.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public StateMachine()
         {
             _states = new Dictionary<T, IState<T>>();
@@ -114,7 +112,6 @@ namespace Aurora.Collections
         /// Initializes a new instance of the <see cref="StateMachine{T}"/> class with the specified equality comparer.
         /// </summary>
         /// <param name="comparer">An <see cref="IEqualityComparer{T}"/> used to compare whether state identifiers are equal.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public StateMachine(IEqualityComparer<T> comparer)
         {
             _states = new Dictionary<T, IState<T>>(comparer);
@@ -123,18 +120,13 @@ namespace Aurora.Collections
         /// <summary>
         /// Gets the current state.
         /// </summary>
-        public IState<T> CurrentState
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _currentState;
-        }
+        public IState<T> CurrentState => _currentState;
 
         /// <summary>
         /// Gets the blackboard.
         /// </summary>
         public Blackboard Blackboard
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 if (_blackboard == null)
@@ -148,11 +140,7 @@ namespace Aurora.Collections
         /// <summary>
         /// Gets the <see cref="IEqualityComparer{T}"/> used to compare whether state identifiers are equal.
         /// </summary>
-        public IEqualityComparer<T> Comparer
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _states.Comparer;
-        }
+        public IEqualityComparer<T> Comparer => _states.Comparer;
 
         /// <summary>
         /// Adds the specified state to the <see cref="StateMachine{T}"/>.
@@ -254,7 +242,6 @@ namespace Aurora.Collections
             InternalScheduleTransitionTo(stateId);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void InternalScheduleTransitionTo(T stateId)
         {
             if (!_states.TryGetValue(stateId, out var nextState))
@@ -287,7 +274,6 @@ namespace Aurora.Collections
             InternalScheduleTransitionToNull();
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void InternalScheduleTransitionToNull()
         {
             _isStateTransitionScheduled = _currentState != null;
@@ -306,7 +292,6 @@ namespace Aurora.Collections
             return InternalUpdate();
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool InternalUpdate()
         {
             if (!_isStateTransitionScheduled)
@@ -350,14 +335,12 @@ namespace Aurora.Collections
         /// </summary>
         /// <exception cref="InvalidOperationException">The finite state machine is entering or exiting a state.</exception>
         /// <remarks>When a subclass adds a custom operation, it should call this method at the beginning of the operation to ensure that no state is entering or exiting.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void ThrowIfEnteringOrExiting()
         {
             ThrowIfEntering();
             ThrowIfExiting();
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ThrowIfEntering()
         {
             if (_isEntering)
@@ -366,7 +349,6 @@ namespace Aurora.Collections
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ThrowIfExiting()
         {
             if (_isExiting)

@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace Aurora
 {
@@ -15,7 +14,6 @@ namespace Aurora
         /// <param name="plural">The plural form.</param>
         /// <param name="count">The count that determines which form is returned.</param>
         /// <returns>The <paramref name="singular"/> form if <paramref name="count"/> is 1 or -1; otherwise, the <paramref name="plural"/> form.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static string Pluralize(string singular, string plural, int count)
         {
             return count switch
@@ -35,7 +33,6 @@ namespace Aurora
         /// $"{number}{EnglishUtility.Th(number)}" // 1st, 2nd, 3rd, 11th, 21st
         /// </code>
         /// </example>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static string Th(int number)
         {
             return Math.Abs(number % 100) switch

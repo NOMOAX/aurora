@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 
 namespace Aurora.IO
 {
@@ -18,7 +17,6 @@ namespace Aurora.IO
         /// <exception cref="ArgumentException">The drive containing <paramref name="path"/> cannot be found, or <paramref name="path"/> is a UNC (for example \\server\share) path.</exception>
         /// <exception cref="UnauthorizedAccessException">Access to the drive information is denied.</exception>
         /// <exception cref="IOException">A drive error.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static long GetAvailableFreeSpaceOnDrive(string path)
         {
             if (path == null)
@@ -28,7 +26,6 @@ namespace Aurora.IO
             return InternalGetAvailableFreeSpaceOnDrive(path, out _);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static long InternalGetAvailableFreeSpaceOnDrive(string path, out DriveInfo driveInfo)
         {
             var rootDirectoryPath = Path.GetPathRoot(path);
@@ -62,7 +59,6 @@ namespace Aurora.IO
         /// <exception cref="ArgumentException">The drive containing <paramref name="path"/> cannot be found, or <paramref name="path"/> is a UNC (for example \\server\share) path.</exception>
         /// <exception cref="NotEnoughAvailableFreeSpaceOnDriveException">The drive's available free space is less than <paramref name="neededAvailableFreeSpace"/>.</exception>
         /// <exception cref="IOException">A drive error.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void ThrowIfNotEnoughAvailableFreeSpaceOnDrive(string path, long neededAvailableFreeSpace)
         {
             if (path == null)
@@ -76,7 +72,6 @@ namespace Aurora.IO
             InternalThrowIfNotEnoughAvailableFreeSpaceOnDrive(path, neededAvailableFreeSpace);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void InternalThrowIfNotEnoughAvailableFreeSpaceOnDrive(
             string path,
             long   neededAvailableFreeSpace)
@@ -97,7 +92,6 @@ namespace Aurora.IO
         /// <returns><see langword="false"/> if the file already exists and its length equals the specified length; otherwise, <see langword="true"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="length"/> is less than 0.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool CreateEmptyFile(string path, long length)
         {
             if (path == null)
@@ -120,7 +114,6 @@ namespace Aurora.IO
         /// <returns><see langword="false"/> if the file already exists and its length equals the specified length; otherwise, <see langword="true"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="fileInfo"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="length"/> is less than 0.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool CreateEmptyFile(FileInfo fileInfo, long length)
         {
             if (fileInfo == null)
@@ -134,7 +127,6 @@ namespace Aurora.IO
             return InternalCreateEmptyFile(fileInfo, length);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool InternalCreateEmptyFile(FileInfo fileInfo, long length)
         {
             var fileExists = fileInfo.Exists;

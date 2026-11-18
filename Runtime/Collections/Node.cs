@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Aurora.Pooling;
 
@@ -23,13 +22,7 @@ namespace Aurora.Collections
         /// </summary>
         /// <exception cref="ArgumentException">
         /// <paramref name="value"/> is this node itself, or <paramref name="value"/> is a descendant of this node, or this type's implementation rejects setting <paramref name="value"/> as the parent, or <paramref name="value"/> is not <see langword="null"/>, and <paramref name="value"/> type's implementation rejects adding this node to <paramref name="value"/>'s children.</exception>
-        public Node Parent
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _parent;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => SetParent(value);
-        }
+        public Node Parent { get => _parent; set => SetParent(value); }
 
         private readonly List<Node> _children = new();
 
@@ -38,48 +31,28 @@ namespace Aurora.Collections
         /// <summary>
         /// Gets the read-only collection that stores the children.
         /// </summary>
-        public IReadOnlyList<Node> Children
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _children;
-        }
+        public IReadOnlyList<Node> Children => _children;
 
         /// <summary>
         /// Gets the root node.
         /// </summary>
-        public Node Root
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => GetRoot();
-        }
+        public Node Root => GetRoot();
 
         /// <summary>
         /// Gets a value indicating whether this node is the root.
         /// </summary>
-        public bool IsRoot
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _parent == null;
-        }
+        public bool IsRoot => _parent == null;
 
         /// <summary>
         /// Gets a value indicating whether this node is a leaf.
         /// </summary>
-        public bool IsLeaf
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _children.Count == 0;
-        }
+        public bool IsLeaf => _children.Count == 0;
 
         /// <summary>
         /// Gets a value indicating the level of this node.
         /// </summary>
         /// <remarks>The root node is at level 0.</remarks>
-        public int Level
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => GetLevel();
-        }
+        public int Level => GetLevel();
 
         /// <summary>
         /// Gets the node's version.
@@ -91,11 +64,7 @@ namespace Aurora.Collections
         /// <br/>
         /// The invariants based on this value ensure enumeration remains valid.
         /// </remarks>
-        public int Version
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _version;
-        }
+        public int Version => _version;
 
         private static IEnumerable<Node> GetChildrenAsEnumerable(Node node)
         {
@@ -113,7 +82,6 @@ namespace Aurora.Collections
         /// <param name="node">The specified node.</param>
         /// <returns>Whether this node is a descendant of the specified node.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="node"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsDescendantOf(Node node)
         {
             if (node == null)
@@ -129,7 +97,6 @@ namespace Aurora.Collections
         /// <param name="node">The specified node.</param>
         /// <returns>Whether this node is an ancestor of the specified node.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="node"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsAncestorOf(Node node)
         {
             if (node == null)
@@ -234,7 +201,6 @@ namespace Aurora.Collections
         /// <param name="results">The collection used to store the results.</param>
         /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">The collection is read-only.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void GetChildren(ICollection<Node> results)
         {
             if (results == null)
@@ -258,7 +224,6 @@ namespace Aurora.Collections
         /// <typeparam name="TNode">The type of children to get.</typeparam>
         /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">The collection is read-only.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void GetChildren<TNode>(ICollection<TNode> results) where TNode : Node
         {
             if (results == null)
@@ -283,7 +248,6 @@ namespace Aurora.Collections
         /// </summary>
         /// <param name="version">The expected version.</param>
         /// <exception cref="InvalidOperationException">The current version is not equal to <paramref name="version"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ValidateVersion(int version)
         {
             if (version == Version)
@@ -299,7 +263,6 @@ namespace Aurora.Collections
         /// <param name="child">The child node to add.</param>
         /// <exception cref="ArgumentNullException"><paramref name="child"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException"><paramref name="child"/> is this node itself, or <paramref name="child"/> is an ancestor of this node, or <paramref name="child"/> type's implementation rejects setting this node as <paramref name="child"/>'s parent, or this type's implementation rejects adding <paramref name="child"/> to this node's children.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Add(Node child)
         {
             if (child == null)
@@ -315,7 +278,6 @@ namespace Aurora.Collections
         /// <param name="child">The child node to remove.</param>
         /// <returns><see langword="true"/> if the child node was successfully removed; otherwise, <see langword="false"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="child"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Remove(Node child)
         {
             if (child == null)
@@ -396,7 +358,6 @@ namespace Aurora.Collections
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void PushParents(Node parent, HashSet<Node> hashSet)
         {
             do
@@ -412,7 +373,6 @@ namespace Aurora.Collections
         /// <param name="order">The enumeration order.</param>
         /// <returns>An enumerator used to enumerate this <see cref="Node"/>.</returns>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="order"/> is not a member defined in the <see cref="TreeEnumOrder"/> enum.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerator<Node> GetEnumerator(TreeEnumOrder order)
         {
             return InternalGetEnumerator(order);
@@ -439,7 +399,6 @@ namespace Aurora.Collections
         }
 
         /// <inheritdoc />
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerator<Node> GetEnumerator()
         {
             return InternalGetEnumerator(TreeEnumOrder.Default);

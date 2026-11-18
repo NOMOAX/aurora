@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -353,13 +352,11 @@ namespace Aurora
             return promise.Task;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static object Invoke(Delegate @delegate, object[] args)
         {
             return @delegate.DynamicInvoke(args);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static object[] InvokeAll(Delegate @delegate, object[] args)
         {
             var delegates    = @delegate.GetInvocationList();
@@ -376,7 +373,6 @@ namespace Aurora
         /// Removes a key and value from <see cref="Delegates"/>.
         /// </summary>
         /// <remarks>Both the specified key and value must match the entry in the dictionary for it to be removed.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool TryRemove(T key, Delegate oldValue)
         {
             return TryRemoveInternalForDelegates(key, out _, true, oldValue);
@@ -386,7 +382,6 @@ namespace Aurora
         /// Removes a key and value from <see cref="PromiseDelegates"/>.
         /// </summary>
         /// <remarks>Both the specified key and value must match the entry in the dictionary for it to be removed.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool TryRemoveFromPromiseDelegates(T key, Delegate oldValue)
         {
             return TryRemoveInternalForPromiseDelegates(key, out _, true, oldValue);
